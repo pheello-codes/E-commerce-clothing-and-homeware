@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Urban Threads | Modern Fashion Made Simple</title>
+    <meta name="theme-color" content="#2c3e50">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://js.paystack.co/v1/inline.js"></script>
+    <link rel="stylesheet" href="styles/main.css">
+
+</head>
+<body>
+    <header>
+        <div class="header-left">
+            <h1>Urban Threads</h1>
+            <p class="tagline">Effortless Style, Delivered to Your Door</p>
+        </div>
+      <div class="header-right">
+    <div class="cart-widget">
+        <button class="cart-button" onclick="document.getElementById('miniCart').classList.toggle('show')">
+            <i class="fas fa-shopping-cart"></i>
+            <span id="cartCount">0</span>
+            <span id="cartTotal">R0.00</span>
+        </button>
+        <div id="miniCart" class="mini-cart">
+            <h3>Shopping Cart</h3>
+            <div id="emptyCartMessage">Your cart is empty</div>
+            <div id="cartPreview" class="hidden">
+                <!-- Cart items will be dynamically inserted here -->
+                <!-- Example of a cart item structure: -->
+                <div class="mini-cart-item">
+                    <img src="product-image.jpg" alt="Product Name" width="50">
+                    <div class="mini-cart-details">
+                        <h4>Product Name</h4>
+                        <p>Size: Medium</p>
+                        <p class="item-price">R99.99 x 2</p>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn" onclick="updateQuantity('product1', 'M', -1)">-</button>
+                            <span class="quantity">2</span>
+                            <button class="quantity-btn" onclick="updateQuantity('product1', 'M', 1)">+</button>
+                        </div>
+                    </div>
+                    <button class="remove-item" onclick="removeFromCart('product1', 'M')">&times;</button>
+                </div>
+                
+            </div>
+            <div class="mini-cart-footer">
+                <div class="cart-subtotal">
+                    <span>Subtotal:</span>
+                    <span id="cartSubtotal">R0.00</span>
+                </div>
+                <button class="checkout-button" onclick="proceedToCheckout()">
+                    Checkout
+                </button>
+                <button class="continue-shopping" onclick="document.getElementById('miniCart').classList.remove('show')">
+                    Continue Shopping
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+    </header>
+
+    <section class="hero">
+        <h2>Discover Your Perfect Style</h2>
+        <p>Quality clothing that speaks your language. Shop our curated collection today.</p>
+    </section>
+    
+    <div class="main-categories">
+        <button class="main-category-btn" onclick="toggleMainCategory('clothing')">
+            <i class="fas fa-tshirt"></i> Clothing
+        </button>
+        <button class="main-category-btn" onclick="toggleMainCategory('homeware')">
+            <i class="fas fa-home"></i> Homeware
+        </button>
+    </div>
+
+    <div class="sub-categories" id="clothing-categories">
+        <button class="category-btn" onclick="filterCategory('all')"><i class="fas fa-border-all"></i> All Clothing</button>
+        <button class="category-btn" onclick="filterCategory('tshirts')"><i class="fas fa-tshirt"></i> T-Shirts</button>
+        <button class="category-btn" onclick="filterCategory('hoodies')"><i class="fas fa-hood-cloak"></i> Hoodies</button>
+        <button class="category-btn" onclick="filterCategory('pants')"><i class="fas fa-socks"></i> Pants</button>
+        <button class="category-btn" onclick="filterCategory('accessories')"><i class="fas fa-hat-cowboy"></i> Accessories</button>
+    </div>
+
+    <div class="sub-categories hidden" id="homeware-categories">
+        <button class="category-btn" onclick="filterCategory('all-home')"><i class="fas fa-border-all"></i> All Homeware</button>
+        <button class="category-btn" onclick="filterCategory('bedding')"><i class="fas fa-bed"></i> Bedding</button>
+        <button class="category-btn" onclick="filterCategory('kitchen')"><i class="fas fa-utensils"></i> Kitchen</button>
+        <button class="category-btn" onclick="filterCategory('decor')"><i class="fas fa-paint-roller"></i> Decor</button>
+        <button class="category-btn" onclick="filterCategory('bathroom')"><i class="fas fa-bath"></i> Bathroom</button>
+    </div>
+    
+    <main>
+        <div class="product-grid">
+            <!-- T-Shirts -->
+            <div class="product-card" data-category="tshirts">
+                <div class="product-image" onclick="showGallery('tshirt1')">
+                    <img src="tshirt.jpg" alt="Premium Cotton T-Shirt" width="200">
+                    <div class="image-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <h3>Premium Cotton T-Shirt</h3>
+                <p class="description">Ultra-soft cotton blend, perfect for everyday wear</p>
+                <p class="price">R150.00</p>
+                <div class="product-actions">
+                    <button class="add-to-cart" onclick="quickBuy('tshirt1', event, true)">
+                        <i class="fas fa-cart-plus"></i> Add to Cart
+                    </button>
+                    <button class="buy-now" onclick="quickBuy('tshirt1', event)">
+                        <i class="fas fa-shopping-cart"></i> Quick Buy
+                    </button>
+                </div>
+            </div>
+            <div class="product-card" data-category="tshirts">
+                <div class="product-image" onclick="showGallery('tshirt2')">
+                    <img src="tshirt-graphic.jpg" alt="Graphic Print T-Shirt" width="200">
+                    <div class="image-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <h3>Graphic Print T-Shirt</h3>
+                <p class="description">Bold urban design on premium cotton</p>
+                <p class="price">R199.00</p>
+                <div class="product-actions">
+                    <button class="add-to-cart" onclick="quickBuy('tshirt2', event, true)">
+                        <i class="fas fa-cart-plus"></i> Add to Cart
+                    </button>
+                    <button class="buy-now" onclick="quickBuy('tshirt2', event)">
+                        <i class="fas fa-shopping-cart"></i> Quick Buy
+                    </button>
+                </div>
+            </div>
+            <div class="product-card" data-category="tshirts">
+                <div class="product-image" onclick="showGallery('tshirt3')">
+                    <img src="tshirt-stripe.jpg" alt="Striped Crew Neck" width="200">
+                    <div class="image-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <h3>Striped Crew Neck</h3>
+                <p class="description">Classic striped pattern, casual fit</p>
+                <p class="price">R179.00</p>
+                <div class="product-actions">
+                    <button class="add-to-cart" onclick="quickBuy('tshirt3', event, true)">
+                        <i class="fas fa-cart-plus"></i> Add to Cart
+                    </button>
+                    <button class="buy-now" onclick="quickBuy('tshirt3', event)">
+                        <i class="fas fa-shopping-cart"></i> Quick Buy
+                    </button>
+                </div>
+            </div>
+
+            <!-- Hoodies -->
+            <div class="product-card" data-category="hoodies">
+                <div class="product-image" onclick="showGallery('hoodie1')">
+                    <img src="hoodie.jpg" alt="Classic Comfort Hoodie" width="200">
+                    <div class="image-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <h3>Classic Comfort Hoodie</h3>
+                <p class="description">Cozy and stylish for those cool evenings</p>
+                <p class="price">R399.00</p>
+                <div class="product-actions">
+                    <button class="add-to-cart" onclick="quickBuy('hoodie1', event, true)">
+                        <i class="fas fa-cart-plus"></i> Add to Cart
+                    </button>
+                    <button class="buy-now" onclick="quickBuy('hoodie1', event)">
+                        <i class="fas fa-shopping-cart"></i> Quick Buy
+                    </button>
+                </div>
+            </div>
+            <div class="product-card" data-category="hoodies">
+                <div class="product-image" onclick="showGallery('hoodie2')">
+                    <img src="hoodie-zip.jpg" alt="Zip-Up Hoodie" width="200">
+                    <div class="image-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <h3>Zip-Up Hoodie</h3>
+                <p class="description">Versatile zip-up design with kangaroo pockets</p>
+                <p class="price">R450.00</p>
+                <div class="product-actions">
+                    <button class="add-to-cart" onclick="quickBuy('hoodie2', event, true)">
+                        <i class="fas fa-cart-plus"></i> Add to Cart
+                    </button>
+                    <button class="buy-now" onclick="quickBuy('hoodie2', event)">
+                        <i class="fas fa-shopping-cart"></i> Quick Buy
+                    </button>
+                </div>
+            </div>
+            <div class="product-card" data-category="hoodies">
+                <div class="product-image" onclick="showGallery('hoodie3')">
+                    <img src="hoodie-tech.jpg" alt="Tech Fleece Hoodie" width="200">
+                    <div class="image-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <h3>Tech Fleece Hoodie</h3>
+                <p class="description">Lightweight warmth with modern styling</p>
+                <p class="price">R599.00</p>
+                <div class="product-actions">
+                    <button class="add-to-cart" onclick="quickBuy('hoodie3', event, true)">
+                        <i class="fas fa-cart-plus"></i> Add to Cart
+                    </button>
+                    <button class="buy-now" onclick="quickBuy('hoodie3', event)">
+                        <i class="fas fa-shopping-cart"></i> Quick Buy
+                    </button>
+                </div>
+            </div>
+
+            <!-- Pants -->
+            <div class="product-card" data-category="pants">
+                <div class="product-image" onclick="showGallery('jeans1')">
+                    <img src="jeans.jpg" alt="Slim Fit Jeans" width="200">
+                    <div class="image-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <h3>Slim Fit Jeans</h3>
+                <p class="description">Perfect fit with premium stretch denim</p>
+                <p class="price">R450.00</p>
+                <div class="product-actions">
+                    <button class="add-to-cart" onclick="quickBuy('jeans1', event, true)">
+                        <i class="fas fa-cart-plus"></i> Add to Cart
+                    </button>
+                    <button class="buy-now" onclick="quickBuy('jeans1', event)">
+                        <i class="fas fa-shopping-cart"></i> Quick Buy
+                    </button>
+                </div>
+            </div>
+            <div class="product-card" data-category="pants">
+                <div class="product-image" onclick="showGallery('pants2')">
+                    <img src="pants-cargo.jpg" alt="Cargo Pants" width="200">
+                    <div class="image-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <h3>Urban Cargo Pants</h3>
+                <p class="description">Modern cargo style with multiple pockets</p>
+                <p class="price">R399.00</p>
+                <div class="product-actions">
+                    <button class="add-to-cart" onclick="quickBuy('pants2', event, true)">
+                        <i class="fas fa-cart-plus"></i> Add to Cart
+                    </button>
+                    <button class="buy-now" onclick="quickBuy('pants2', event)">
+                        <i class="fas fa-shopping-cart"></i> Quick Buy
+                    </button>
+                </div>
+            </div>
+            <div class="product-card" data-category="pants">
+                <div class="product-image" onclick="showGallery('pants3')">
+                    <img src="pants-chino.jpg" alt="Chino Pants" width="200">
+                    <div class="image-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <h3>Classic Chinos</h3>
+                <p class="description">Timeless style for any occasion</p>
+                <p class="price">R350.00</p>
+                <div class="product-actions">
+                    <button class="add-to-cart" onclick="quickBuy('pants3', event, true)">
+                        <i class="fas fa-cart-plus"></i> Add to Cart
+                    </button>
+                    <button class="buy-now" onclick="quickBuy('pants3', event)">
+                        <i class="fas fa-shopping-cart"></i> Quick Buy
+                    </button>
+                </div>
+            </div>
+
+            <!-- Accessories -->
+            <div class="product-card" data-category="accessories">
+                <div class="product-image" onclick="showGallery('acc1')">
+                    <img src="cap.jpg" alt="Urban Cap" width="200">
+                    <div class="image-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <h3>Urban Snapback Cap</h3>
+                <p class="description">Adjustable fit with stylish design</p>
+                <p class="price">R199.00</p>
+                <div class="product-actions">
+                    <button class="add-to-cart" onclick="addToCart('acc1', 1)">
+                        <i class="fas fa-cart-plus"></i> Add to Cart
+                    </button>
+                    <button class="buy-now" onclick="quickBuy('acc1', event)">
+                        <i class="fas fa-shopping-cart"></i> Quick Buy
+                    </button>
+                </div>
+            </div>
+            <div class="product-card" data-category="accessories">
+                <div class="product-image" onclick="showGallery('acc2')">
+                    <img src="beanie.jpg" alt="Knit Beanie" width="200">
+                    <div class="image-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <h3>Warm Knit Beanie</h3>
+                <p class="description">Soft and comfortable winter essential</p>
+                <p class="price">R150.00</p>
+                <div class="product-actions">
+                    <button class="add-to-cart" onclick="addToCart('acc2', 1)">
+                        <i class="fas fa-cart-plus"></i> Add to Cart
+                    </button>
+                    <button class="buy-now" onclick="quickBuy('acc2', event)">
+                        <i class="fas fa-shopping-cart"></i> Quick Buy
+                    </button>
+                </div>
+            </div>
+            <div class="product-card" data-category="accessories">
+                <div class="product-image" onclick="showGallery('acc3')">
+                    <img src="belt.jpg" alt="Leather Belt" width="200">
+                    <div class="image-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <h3>Classic Leather Belt</h3>
+                <p class="description">Genuine leather with matte black buckle</p>
+                <p class="price">R250.00</p>
+                <div class="product-actions">
+                    <button class="add-to-cart" onclick="quickBuy('acc3', event, true)">
+                        <i class="fas fa-cart-plus"></i> Add to Cart
+                    </button>
+                    <button class="buy-now" onclick="quickBuy('acc3', event)">
+                        <i class="fas fa-shopping-cart"></i> Quick Buy
+                    </button>
+                </div>
+            </div>
+
+            <!-- Bedding -->
+            <div class="product-card" data-category="bedding">
+                <div class="product-image" onclick="showGallery('bedding1')">
+                    <img src="bedding-duvet.jpg" alt="Luxury Duvet Set" width="200">
+                    <div class="image-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <h3>Luxury Duvet Set</h3>
+                <p class="description">Premium cotton with elegant pattern design</p>
+                <p class="price">R899.00</p>
+                <div class="product-actions">
+                    <button class="add-to-cart" onclick="quickBuy('bedding1', event, true)">
+                        <i class="fas fa-cart-plus"></i> Add to Cart
+                    </button>
+                    <button class="buy-now" onclick="quickBuy('bedding1', event)">
+                        <i class="fas fa-shopping-cart"></i> Quick Buy
+                    </button>
+                </div>
+            </div>
+            <div class="product-card" data-category="bedding">
+                <div class="product-image" onclick="showGallery('bedding2')">
+                    <img src="bedding-sheets.jpg" alt="Egyptian Cotton Sheets" width="200">
+                    <div class="image-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <h3>Egyptian Cotton Sheets</h3>
+                <p class="description">Ultra-soft 400 thread count sheets</p>
+                <p class="price">R699.00</p>
+                <div class="product-actions">
+                    <button class="add-to-cart" onclick="quickBuy('bedding2', event, true)">
+                        <i class="fas fa-cart-plus"></i> Add to Cart
+                    </button>
+                    <button class="buy-now" onclick="quickBuy('bedding2', event)">
+                        <i class="fas fa-shopping-cart"></i> Quick Buy
+                    </button>
+                </div>
+            </div>
+            <div class="product-card" data-category="bedding">
+                <div class="product-image" onclick="showGallery('bedding3')">
+                    <img src="bedding-pillows.jpg" alt="Memory Foam Pillows" width="200">
+                    <div class="image-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <h3>Memory Foam Pillows</h3>
+                <p class="description">Ergonomic support for better sleep</p>
+                <p class="price">R299.00</p>
+                <div class="product-actions">
+                    <button class="add-to-cart" onclick="addToCart('bedding3', 1)">
+                        <i class="fas fa-cart-plus"></i> Add to Cart
+                    </button>
+                    <button class="buy-now" onclick="quickBuy('bedding3', event)">
+                        <i class="fas fa-shopping-cart"></i> Quick Buy
+                    </button>
+                </div>
+            </div>
+
+            <!-- Kitchen -->
+            <div class="product-card" data-category="kitchen">
+                <div class="product-image" onclick="showGallery('kitchen1')">
+                    <img src="kitchen-set.jpg" alt="Premium Cookware Set" width="200">
+                    <div class="image-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <h3>Premium Cookware Set</h3>
+                <p class="description">Non-stick ceramic 10-piece set</p>
+                <p class="price">R1499.00</p>
+                <div class="product-actions">
+                    <button class="add-to-cart" onclick="addToCart('kitchen1', 1)">
+                        <i class="fas fa-cart-plus"></i> Add to Cart
+                    </button>
+                    <button class="buy-now" onclick="quickBuy('kitchen1', event)">
+                        <i class="fas fa-shopping-cart"></i> Quick Buy
+                    </button>
+                </div>
+            </div>
+            <div class="product-card" data-category="kitchen">
+                <div class="product-image" onclick="showGallery('kitchen2')">
+                    <img src="kitchen-knives.jpg" alt="Chef's Knife Set" width="200">
+                    <div class="image-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <h3>Chef's Knife Set</h3>
+                <p class="description">Professional grade stainless steel</p>
+                <p class="price">R899.00</p>
+                <div class="product-actions">
+                    <button class="add-to-cart" onclick="addToCart('kitchen2', 1)">
+                        <i class="fas fa-cart-plus"></i> Add to Cart
+                    </button>
+                    <button class="buy-now" onclick="quickBuy('kitchen2', event)">
+                        <i class="fas fa-shopping-cart"></i> Quick Buy
+                    </button>
+                </div>
+            </div>
+            <div class="product-card" data-category="kitchen">
+                <div class="product-image" onclick="showGallery('kitchen3')">
+                    <img src="kitchen-appliance.jpg" alt="Stand Mixer" width="200">
+                    <div class="image-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <h3>Stand Mixer</h3>
+                <p class="description">Powerful 5-speed mixing system</p>
+                <p class="price">R2499.00</p>
+                <div class="product-actions">
+                    <button class="add-to-cart" onclick="quickBuy('kitchen3', event, true)">
+                        <i class="fas fa-cart-plus"></i> Add to Cart
+                    </button>
+                    <button class="buy-now" onclick="quickBuy('kitchen3', event)">
+                        <i class="fas fa-shopping-cart"></i> Quick Buy
+                    </button>
+                </div>
+            </div>
+
+            <!-- Decor -->
+            <div class="product-card" data-category="decor">
+                <div class="product-image" onclick="showGallery('decor1')">
+                    <img src="decor-mirror.jpg" alt="Wall Mirror" width="200">
+                    <div class="image-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <h3>Elegant Wall Mirror</h3>
+                <p class="description">Modern design with gold finish</p>
+                <p class="price">R799.00</p>
+                <div class="product-actions">
+                    <select class="size-select" aria-label="Size">
+                        <option value="">Select Size</option>
+                        <option value="Small">Small (60x40cm)</option>
+                        <option value="Medium">Medium (80x60cm)</option>
+                        <option value="Large">Large (100x80cm)</option>
+                    </select>
+                    <button class="add-to-cart" onclick="addToCart('decor1', 1, this.previousElementSibling.value)">
+                        <i class="fas fa-cart-plus"></i> Add to Cart
+                    </button>
+                    <button class="buy-now" onclick="quickBuy('decor1', event)">
+                        <i class="fas fa-shopping-cart"></i> Quick Buy
+                    </button>
+                </div>
+            </div>
+            <div class="product-card" data-category="decor">
+                <div class="product-image" onclick="showGallery('decor2')">
+                    <img src="decor-vase.jpg" alt="Ceramic Vase Set" width="200">
+                    <div class="image-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <h3>Ceramic Vase Set</h3>
+                <p class="description">Contemporary design, set of 3</p>
+                <p class="price">R450.00</p>
+                <div class="product-actions">
+                    <button class="add-to-cart" onclick="addToCart('decor2', 1)">
+                        <i class="fas fa-cart-plus"></i> Add to Cart
+                    </button>
+                    <button class="buy-now" onclick="quickBuy('decor2', event)">
+                        <i class="fas fa-shopping-cart"></i> Quick Buy
+                    </button>
+                </div>
+            </div>
+            <div class="product-card" data-category="decor">
+                <div class="product-image" onclick="showGallery('decor3')">
+                    <img src="decor-cushions.jpg" alt="Throw Cushions" width="200">
+                    <div class="image-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <h3>Designer Throw Cushions</h3>
+                <p class="description">Luxurious fabric, set of 4</p>
+                <p class="price">R599.00</p>
+                <div class="product-actions">
+                    <button class="add-to-cart" onclick="addToCart('decor3', 1)">
+                        <i class="fas fa-cart-plus"></i> Add to Cart
+                    </button>
+                    <button class="buy-now" onclick="quickBuy('decor3', event)">
+                        <i class="fas fa-shopping-cart"></i> Quick Buy
+                    </button>
+                </div>
+            </div>
+
+            <!-- Bathroom -->
+            <div class="product-card" data-category="bathroom">
+                <div class="product-image" onclick="showGallery('bath1')">
+                    <img src="bath-towels.jpg" alt="Luxury Towel Set" width="200">
+                    <div class="image-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <h3>Luxury Towel Set</h3>
+                <p class="description">Egyptian cotton, 6-piece set</p>
+                <p class="price">R799.00</p>
+                <div class="product-actions">
+                    <button class="add-to-cart" onclick="quickBuy('bath1', event, true)">
+                        <i class="fas fa-cart-plus"></i> Add to Cart
+                    </button>
+                    <button class="buy-now" onclick="quickBuy('bath1', event)">
+                        <i class="fas fa-shopping-cart"></i> Quick Buy
+                    </button>
+                </div>
+            </div>
+            <div class="product-card" data-category="bathroom">
+                <div class="product-image" onclick="showGallery('bath2')">
+                    <img src="bath-organizer.jpg" alt="Bathroom Organizer" width="200">
+                    <div class="image-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <h3>Modern Bath Organizer</h3>
+                <p class="description">Sleek design with multiple compartments</p>
+                <p class="price">R399.00</p>
+                <div class="product-actions">
+                    <button class="add-to-cart" onclick="addToCart('bath2', 1)">
+                        <i class="fas fa-cart-plus"></i> Add to Cart
+                    </button>
+                    <button class="buy-now" onclick="quickBuy('bath2', event)">
+                        <i class="fas fa-shopping-cart"></i> Quick Buy
+                    </button>
+                </div>
+            </div>
+            <div class="product-card" data-category="bathroom">
+                <div class="product-image" onclick="showGallery('bath3')">
+                    <img src="bath-mat.jpg" alt="Luxury Bath Mat" width="200">
+                    <div class="image-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <h3>Memory Foam Bath Mat</h3>
+                <p class="description">Super absorbent with non-slip base</p>
+                <p class="price">R299.00</p>
+                <div class="product-actions">
+                    <button class="add-to-cart" onclick="quickBuy('bath3', event, true)">
+                        <i class="fas fa-cart-plus"></i> Add to Cart
+                    </button>
+                    <button class="buy-now" onclick="quickBuy('bath3', event)">
+                        <i class="fas fa-shopping-cart"></i> Quick Buy
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>About Urban Threads</h4>
+                <ul>
+                    <li><a href="#">Our Story</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Store Locations</a></li>
+                    <li><a href="#">Sustainability</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Customer Service</h4>
+                <ul>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Shipping & Returns</a></li>
+                    <li><a href="#">Size Guide</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Connect With Us</h4>
+                <ul class="social-links">
+                    <li><a href="#"><i class="fab fa-instagram"></i> Instagram</a></li>
+                    <li><a href="#"><i class="fab fa-facebook"></i> Facebook</a></li>
+                    <li><a href="#"><i class="fab fa-twitter"></i> Twitter</a></li>
+                    <li><a href="#"><i class="fab fa-pinterest"></i> Pinterest</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Newsletter</h4>
+                <p>Subscribe to get special offers, free giveaways, and updates.</p>
+                <form class="newsletter-form">
+                    <input type="email" class="newsletter-input" placeholder="Enter your email">
+                    <button type="submit" class="buy-now newsletter-button">Subscribe</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Urban Threads. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Quick Buy Modal -->
+    <div id="quickBuyModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <img id="modalImage" src="" alt="" width="300">
+            <h2 id="modalTitle"></h2>
+            <p id="modalDescription"></p>
+            <p id="modalPrice" class="price"></p>
+            <div class="checkout-steps">
+                <div class="checkout-step active" id="step1">
+                    <h3><i class="fas fa-user"></i> Customer Information</h3>
+                    <div class="checkout-form">
+                        <input type="email" id="customerEmail" class="checkout-input" placeholder="Enter your email address">
+                        <div id="savedEmails" class="saved-emails hidden">
+                            <!-- Saved emails will be populated here -->
+                        </div>
+                        <select id="sizeSelect" class="checkout-input" aria-label="Size">
+                            <option value="">Select Size</option>
+                            <option value="S">Small</option>
+                            <option value="M">Medium</option>
+                            <option value="L">Large</option>
+                            <option value="XL">Extra Large</option>
+                        </select>
+                        <button class="next-step-btn" onclick="nextStep(1)">
+                            Continue to Shipping <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="checkout-step" id="step2">
+                    <h3><i class="fas fa-shipping-fast"></i> Shipping Address</h3>
+                    <div class="checkout-form">
+                        <div class="input-row">
+                            <input type="text" id="firstName" class="checkout-input" placeholder="First Name">
+                            <input type="text" id="lastName" class="checkout-input" placeholder="Last Name">
+                        </div>
+                        <input type="text" id="address" class="checkout-input" placeholder="Street Address">
+                        <div class="input-row">
+                            <input type="text" id="city" class="checkout-input" placeholder="City">
+                            <input type="text" id="postalCode" class="checkout-input" placeholder="Postal Code">
+                        </div>
+                        <input type="tel" id="phone" class="checkout-input" placeholder="Phone Number">
+                        <button class="next-step-btn" onclick="nextStep(2)">
+                            Review Order <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="checkout-step" id="step3">
+                    <h3><i class="fas fa-clipboard-check"></i> Order Summary</h3>
+                    <div class="order-summary">
+                        <div class="order-details">
+                            <img id="summaryImage" src="" alt="" width="100">
+                            <div class="summary-text">
+                                <h4 id="summaryTitle"></h4>
+                                <p id="summarySize"></p>
+                                <p id="summaryPrice" class="price"></p>
+                            </div>
+                        </div>
+                        <div class="shipping-summary">
+                            <h4>Shipping Address</h4>
+                            <p id="summaryAddress"></p>
+                        </div>
+                        <div class="total-summary">
+                            <div class="summary-row">
+                                <span>Subtotal:</span>
+                                <span id="summarySubtotal"></span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Shipping:</span>
+                                <span id="summaryShipping">R60.00</span>
+                            </div>
+                            <div class="summary-row total">
+                                <span>Total:</span>
+                                <span id="summaryTotal"></span>
+                            </div>
+                        </div>
+                        <button class="buy-now checkout-button" onclick="proceedToCheckout()">
+                            <i class="fas fa-lock"></i> Pay Securely with Paystack
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Image Gallery -->
+    <div id="gallery" class="gallery">
+        <div class="gallery-content">
+            <span class="close-gallery" onclick="closeGallery()">&times;</span>
+            <button class="gallery-nav prev" onclick="changeImage(-1)" aria-label="Previous image">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <div class="gallery-image-container">
+                <img id="galleryImage" src="" alt="">
+            </div>
+            <button class="gallery-nav next" onclick="changeImage(1)" aria-label="Next image">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+            <div class="gallery-thumbnails" id="galleryThumbnails"></div>
+        </div>
+    </div>
+</body>
+<script src="js/main.js"></script>
+</html>
